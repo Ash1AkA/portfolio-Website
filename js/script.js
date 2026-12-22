@@ -161,6 +161,38 @@ const statObserver = new IntersectionObserver(
 );
 statEls.forEach((el) => statObserver.observe(el));
 
+// ===== Neera full-screen showcase modal =====
+const neeraTile = document.getElementById("neeraTile");
+const neeraModal = document.getElementById("neeraModal");
+const neeraClose = document.getElementById("neeraClose");
+const neeraBackdrop = document.getElementById("neeraBackdrop");
+
+function openNeeraModal() {
+  neeraModal.hidden = false;
+  requestAnimationFrame(() => neeraModal.classList.add("open"));
+  document.body.classList.add("neera-open");
+}
+
+function closeNeeraModal() {
+  neeraModal.classList.remove("open");
+  document.body.classList.remove("neera-open");
+  neeraModal.querySelectorAll("video").forEach((v) => v.pause());
+  setTimeout(() => { neeraModal.hidden = true; }, 350);
+}
+
+neeraTile.addEventListener("click", openNeeraModal);
+neeraTile.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    openNeeraModal();
+  }
+});
+neeraClose.addEventListener("click", closeNeeraModal);
+neeraBackdrop.addEventListener("click", closeNeeraModal);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !neeraModal.hidden) closeNeeraModal();
+});
+
 // ===== Footer year =====
 document.getElementById("year").textContent = new Date().getFullYear();
 
