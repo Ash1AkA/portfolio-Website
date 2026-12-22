@@ -173,9 +173,16 @@ let neeraFlightTimers = [];
 
 function openNeeraModal() {
   const tileRect = neeraTile.getBoundingClientRect();
-  const startSize = 110;
+
+  // Start state: a huge circle, mostly below the tile, so only its top
+  // rim peeks into view — matching the horizon-curve look of the tile
+  // background. This is the same "planet" that then shrinks and rises
+  // into the small centered hero orb, like Neera's own rise animation.
+  const bigSize = Math.max(window.innerWidth, window.innerHeight) * 1.7;
+  const peek = 110; // how far the rim sits above the tile's bottom edge
   const startX = tileRect.left + tileRect.width / 2;
-  const startY = tileRect.bottom - 40;
+  const rimY = tileRect.bottom - peek;
+  const startCenterY = rimY + bigSize / 2;
 
   neeraModal.hidden = false;
   requestAnimationFrame(() => neeraModal.classList.add("open"));
@@ -184,12 +191,12 @@ function openNeeraModal() {
   neeraHeroOrb.classList.remove("visible");
   neeraFadeEls.forEach((el) => el.classList.remove("visible"));
 
-  // place the flying orb at the tile's position with no transition yet
+  // place the flying orb at the huge start size/position with no transition yet
   neeraFlyingOrb.classList.remove("flying");
   neeraFlyingOrb.style.opacity = "1";
-  neeraFlyingOrb.style.width = `${startSize}px`;
-  neeraFlyingOrb.style.height = `${startSize}px`;
-  neeraFlyingOrb.style.transform = `translate(${startX - startSize / 2}px, ${startY - startSize / 2}px)`;
+  neeraFlyingOrb.style.width = `${bigSize}px`;
+  neeraFlyingOrb.style.height = `${bigSize}px`;
+  neeraFlyingOrb.style.transform = `translate(${startX - bigSize / 2}px, ${startCenterY - bigSize / 2}px)`;
 
   // force a reflow so the start position is committed before we animate
   void neeraFlyingOrb.offsetWidth;
@@ -206,12 +213,12 @@ function openNeeraModal() {
 
   neeraFlightTimers.push(setTimeout(() => {
     neeraFadeEls.forEach((el) => el.classList.add("visible"));
-  }, 300));
+  }, 850));
 
   neeraFlightTimers.push(setTimeout(() => {
     neeraHeroOrb.classList.add("visible");
     neeraFlyingOrb.style.opacity = "0";
-  }, 700));
+  }, 1150));
 }
 
 function closeNeeraModal() {
