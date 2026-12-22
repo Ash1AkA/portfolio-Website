@@ -523,7 +523,7 @@ body.has-custom-cursor button {
 /* Neera — deliberately contrasting electric-blue palette, shared by the
    grid tile and the full-screen showcase modal */
 :root {
-  --neera-bg: #03050b;
+  --neera-bg: #000000;
   --neera-blue: #2f7fe0;
   --neera-cyan: #9fe8ff;
   --neera-border: #173159;
@@ -583,7 +583,6 @@ body.has-custom-cursor button {
   border-radius: 50%;
   object-fit: cover;
   object-position: center;
-  box-shadow: 0 0 60px rgba(47, 127, 224, 0.45);
   z-index: 2100;
   opacity: 0;
   pointer-events: none;
@@ -681,14 +680,13 @@ body.has-custom-cursor button {
 
 .neera-hero { text-align: center; margin-bottom: 3rem; }
 .neera-hero-orb {
-  width: 220px; height: 220px;
-  margin: 0 auto 1.5rem;
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: 0 0 60px rgba(47, 127, 224, 0.45);
+  width: 460px; height: 460px;
+  margin: -60px auto -40px;
+  -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 42%, transparent 70%);
   animation: float 6s ease-in-out infinite;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease;
 }
 .neera-hero-orb.visible { opacity: 1; }
 
@@ -759,7 +757,7 @@ body.neera-open { overflow: hidden; }
 
 @media (max-width: 720px) {
   .neera-modal-content { padding: 4rem 20px 4rem; }
-  .neera-hero-orb { width: 160px; height: 160px; }
+  .neera-hero-orb { width: 300px; height: 300px; margin: -30px auto -20px; }
 }
 
 /* Contact */
