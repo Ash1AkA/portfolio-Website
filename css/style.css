@@ -536,11 +536,10 @@ body.has-custom-cursor button {
   height: 520px;
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid var(--neera-border);
   background: var(--neera-bg);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.neera-tile:hover { transform: translateY(-4px); border-color: var(--neera-blue); box-shadow: 0 0 0 1px rgba(47,127,224,0.2), var(--shadow); }
+.neera-tile:hover { transform: translateY(-4px); box-shadow: 0 0 40px rgba(47,127,224,0.25), var(--shadow); }
 .neera-tile-bg {
   position: absolute;
   inset: 0;
@@ -580,6 +579,8 @@ body.has-custom-cursor button {
   position: fixed;
   top: 0; left: 0;
   width: 220px; height: 220px;
+  max-width: none;
+  max-height: none;
   border-radius: 50%;
   object-fit: cover;
   object-position: center;
