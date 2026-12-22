@@ -213,12 +213,12 @@ function openNeeraModal() {
 
   neeraFlightTimers.push(setTimeout(() => {
     neeraFadeEls.forEach((el) => el.classList.add("visible"));
-  }, 850));
+  }, 1250));
 
   neeraFlightTimers.push(setTimeout(() => {
     neeraHeroOrb.classList.add("visible");
     neeraFlyingOrb.style.opacity = "0";
-  }, 1150));
+  }, 1650));
 }
 
 function closeNeeraModal() {
