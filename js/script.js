@@ -26,7 +26,7 @@ if (!isTouchDevice) {
   }
   animateRing();
 
-  const hoverTargets = "a, button, input, textarea, .project-card, .skill-card";
+  const hoverTargets = "a, button, input, textarea, .project-card, .skill-card, .neera-tile";
   document.addEventListener("mouseover", (e) => {
     if (e.target.closest(hoverTargets)) cursorRing.classList.add("hovering");
   });
@@ -166,17 +166,62 @@ const neeraTile = document.getElementById("neeraTile");
 const neeraModal = document.getElementById("neeraModal");
 const neeraClose = document.getElementById("neeraClose");
 const neeraBackdrop = document.getElementById("neeraBackdrop");
+const neeraFlyingOrb = document.getElementById("neeraFlyingOrb");
+const neeraHeroOrb = document.getElementById("neeraHeroOrb");
+const neeraFadeEls = document.querySelectorAll(".neera-fade-in");
+let neeraFlightTimers = [];
 
 function openNeeraModal() {
+  const tileRect = neeraTile.getBoundingClientRect();
+  const startSize = 110;
+  const startX = tileRect.left + tileRect.width / 2;
+  const startY = tileRect.bottom - 40;
+
   neeraModal.hidden = false;
   requestAnimationFrame(() => neeraModal.classList.add("open"));
   document.body.classList.add("neera-open");
+
+  neeraHeroOrb.classList.remove("visible");
+  neeraFadeEls.forEach((el) => el.classList.remove("visible"));
+
+  // place the flying orb at the tile's position with no transition yet
+  neeraFlyingOrb.classList.remove("flying");
+  neeraFlyingOrb.style.opacity = "1";
+  neeraFlyingOrb.style.width = `${startSize}px`;
+  neeraFlyingOrb.style.height = `${startSize}px`;
+  neeraFlyingOrb.style.transform = `translate(${startX - startSize / 2}px, ${startY - startSize / 2}px)`;
+
+  // force a reflow so the start position is committed before we animate
+  void neeraFlyingOrb.offsetWidth;
+
+  const heroRect = neeraHeroOrb.getBoundingClientRect();
+  const endSize = heroRect.width || 220;
+  const endX = heroRect.left + heroRect.width / 2;
+  const endY = heroRect.top + heroRect.height / 2;
+
+  neeraFlyingOrb.classList.add("flying");
+  neeraFlyingOrb.style.width = `${endSize}px`;
+  neeraFlyingOrb.style.height = `${endSize}px`;
+  neeraFlyingOrb.style.transform = `translate(${endX - endSize / 2}px, ${endY - endSize / 2}px)`;
+
+  neeraFlightTimers.push(setTimeout(() => {
+    neeraFadeEls.forEach((el) => el.classList.add("visible"));
+  }, 300));
+
+  neeraFlightTimers.push(setTimeout(() => {
+    neeraHeroOrb.classList.add("visible");
+    neeraFlyingOrb.style.opacity = "0";
+  }, 700));
 }
 
 function closeNeeraModal() {
   neeraModal.classList.remove("open");
   document.body.classList.remove("neera-open");
   neeraModal.querySelectorAll("video").forEach((v) => v.pause());
+  neeraFlightTimers.forEach(clearTimeout);
+  neeraFlightTimers = [];
+  neeraFlyingOrb.classList.remove("flying");
+  neeraFlyingOrb.style.opacity = "0";
   setTimeout(() => { neeraModal.hidden = true; }, 350);
 }
 

@@ -283,19 +283,18 @@
             </div>
           </div>
         </article>
-        <article class="project-card neera-tile reveal" id="neeraTile" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="neeraModal">
-          <div class="project-thumb neera-tile-thumb">
-            <img src="assets/neera-orb.jpg" alt="" />
-          </div>
-          <div class="project-body">
-            <h3>Project Neera</h3>
-            <p class="neera-tile-sub">My personal AI assistant — tap to explore.</p>
-            <div class="project-links">
-              <span class="neera-tile-cta">View Project →</span>
-            </div>
-          </div>
-        </article>
       </div>
+
+      <article class="neera-tile reveal" id="neeraTile" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="neeraModal">
+        <img class="neera-tile-bg" src="assets/neera-tile-bg.jpg" alt="" />
+        <div class="neera-tile-overlay">
+          <div class="neera-tile-text">
+            <h3>Project Neera</h3>
+            <p>Personal AI Assistant</p>
+          </div>
+          <span class="neera-tile-cta">View Project →</span>
+        </div>
+      </article>
     </section>
 
     <!-- CONTACT -->
@@ -369,6 +368,8 @@
     </div>
   </footer>
 
+  <img class="neera-flying-orb" id="neeraFlyingOrb" src="assets/neera-orb-full.jpg" alt="" aria-hidden="true" />
+
   <!-- NEERA FULL-SCREEN SHOWCASE -->
   <div class="neera-modal" id="neeraModal" role="dialog" aria-modal="true" aria-label="Project Neera" hidden>
     <div class="neera-modal-backdrop" id="neeraBackdrop"></div>
@@ -376,23 +377,25 @@
       <button class="neera-close" id="neeraClose" aria-label="Close">&times;</button>
 
       <div class="neera-hero">
-        <div class="neera-hero-orb">
-          <img src="assets/neera-orb.jpg" alt="Neera AI orb interface" />
+        <div class="neera-hero-orb" id="neeraHeroOrb">
+          <img src="assets/neera-orb-full.jpg" alt="Neera AI orb interface" />
         </div>
-        <span class="featured-badge">★ Flagship Project</span>
-        <h2 class="neera-hero-title">NEERA</h2>
-        <p class="neera-hero-tagline">Intelligence, in Your Orbit.</p>
-        <p class="neera-hero-desc">
-          A voice-first personal intelligence platform, not another chatbot
-          wrapper, but an independent architecture for AI orchestration,
-          persistent memory, and personality. Neera coordinates multiple AI
-          models through a unified intelligence layer, remembers context over
-          time, and responds to a natural "Hey Neera" wake word in English
-          and Sinhala.
-        </p>
+        <div class="neera-hero-text neera-fade-in">
+          <span class="featured-badge">★ Flagship Project</span>
+          <h2 class="neera-hero-title">NEERA</h2>
+          <p class="neera-hero-tagline">Intelligence, in Your Orbit.</p>
+          <p class="neera-hero-desc">
+            A voice-first personal intelligence platform, not another chatbot
+            wrapper, but an independent architecture for AI orchestration,
+            persistent memory, and personality. Neera coordinates multiple AI
+            models through a unified intelligence layer, remembers context over
+            time, and responds to a natural "Hey Neera" wake word in English
+            and Sinhala.
+          </p>
+        </div>
       </div>
 
-      <div class="neera-videos">
+      <div class="neera-videos neera-fade-in">
         <div class="neera-video-card">
           <video controls preload="none" poster="assets/videos/neera-poster-still.jpg">
             <source src="assets/videos/neera-still-water.mp4" type="video/mp4" />
@@ -416,7 +419,7 @@
         </div>
       </div>
 
-      <div class="neera-details">
+      <div class="neera-details neera-fade-in">
         <ul class="featured-points">
           <li>Multi-model AI orchestration with cost-aware routing</li>
           <li>Adaptive, semantic long-term memory with user control</li>
