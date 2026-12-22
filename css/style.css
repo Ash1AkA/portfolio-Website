@@ -520,6 +520,101 @@ body.has-custom-cursor button {
 .project-links a:hover { text-decoration: underline; }
 .project-private { color: var(--text-muted); font-weight: 500; font-size: 0.85rem; font-style: italic; }
 
+/* Featured project (Neera) — deliberately contrasting electric-blue palette */
+.featured-project {
+  --neera-bg: #03050b;
+  --neera-blue: #2f7fe0;
+  --neera-cyan: #9fe8ff;
+  --neera-border: #173159;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0;
+  background: var(--neera-bg);
+  border: 1px solid var(--neera-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 3rem;
+  box-shadow: 0 0 0 1px rgba(47, 127, 224, 0.08), 0 30px 70px rgba(10, 40, 90, 0.35);
+}
+.featured-visual {
+  position: relative;
+  min-height: 320px;
+  background: radial-gradient(circle at 50% 45%, rgba(47, 127, 224, 0.25), transparent 70%);
+}
+.featured-visual img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.featured-body {
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.featured-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--neera-cyan);
+  background: rgba(47, 127, 224, 0.12);
+  border: 1px solid rgba(159, 232, 255, 0.25);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+.featured-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 0 24px rgba(159, 232, 255, 0.45);
+}
+.featured-tagline {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--neera-cyan);
+  margin-top: -0.75rem;
+}
+.featured-desc { color: var(--text-muted); font-size: 0.96rem; }
+.featured-points {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+.featured-points li {
+  position: relative;
+  padding-left: 1.3rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.featured-points li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.5em;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--neera-blue);
+  box-shadow: 0 0 8px var(--neera-cyan);
+}
+.featured-body .tags span {
+  background: rgba(47, 127, 224, 0.1);
+  border-color: rgba(159, 232, 255, 0.2);
+  color: var(--neera-cyan);
+}
+.featured-body .project-private { color: var(--neera-cyan); opacity: 0.8; }
+
+@media (max-width: 860px) {
+  .featured-project { grid-template-columns: 1fr; }
+  .featured-visual { min-height: 240px; }
+  .featured-body { padding: 2rem; }
+}
+
 /* Contact */
 .contact-split {
   display: grid;
