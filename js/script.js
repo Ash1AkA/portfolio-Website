@@ -162,74 +162,69 @@ const statObserver = new IntersectionObserver(
 statEls.forEach((el) => statObserver.observe(el));
 
 // ===== Neera full-screen showcase modal =====
+// The tile itself morphs into the full-screen panel: it expands from its
+// own position/size to fill the viewport, then the content fades in once
+// it has settled. Simple, robust "card to fullscreen" transition.
 const neeraTile = document.getElementById("neeraTile");
 const neeraModal = document.getElementById("neeraModal");
 const neeraClose = document.getElementById("neeraClose");
 const neeraBackdrop = document.getElementById("neeraBackdrop");
-const neeraFlyingOrb = document.getElementById("neeraFlyingOrb");
-const neeraHeroOrb = document.getElementById("neeraHeroOrb");
-const neeraFadeEls = document.querySelectorAll(".neera-fade-in");
-let neeraFlightTimers = [];
+let neeraTimers = [];
+
+function setNeeraModalRect(rect, radius) {
+  neeraModal.style.top = `${rect.top}px`;
+  neeraModal.style.left = `${rect.left}px`;
+  neeraModal.style.width = `${rect.width}px`;
+  neeraModal.style.height = `${rect.height}px`;
+  neeraModal.style.borderRadius = radius;
+}
 
 function openNeeraModal() {
   const tileRect = neeraTile.getBoundingClientRect();
+  const tileRadius = getComputedStyle(neeraTile).borderRadius;
 
-  // Start state: a huge circle, mostly below the tile, so only its top
-  // rim peeks into view — matching the horizon-curve look of the tile
-  // background. This is the same "planet" that then shrinks and rises
-  // into the small centered hero orb, like Neera's own rise animation.
-  const bigSize = Math.max(window.innerWidth, window.innerHeight) * 1.7;
-  const peek = 110; // how far the rim sits above the tile's bottom edge
-  const startX = tileRect.left + tileRect.width / 2;
-  const rimY = tileRect.bottom - peek;
-  const startCenterY = rimY + bigSize / 2;
+  neeraTimers.forEach(clearTimeout);
+  neeraTimers = [];
 
   neeraModal.hidden = false;
-  requestAnimationFrame(() => neeraModal.classList.add("open"));
+  neeraModal.classList.remove("content-visible");
+  neeraModal.classList.add("no-anim");
+  setNeeraModalRect(tileRect, tileRadius);
   document.body.classList.add("neera-open");
 
-  neeraHeroOrb.classList.remove("visible");
-  neeraFadeEls.forEach((el) => el.classList.remove("visible"));
+  // commit the tile-sized start state before enabling the transition
+  void neeraModal.offsetWidth;
 
-  // place the flying orb at the huge start size/position with no transition yet
-  neeraFlyingOrb.classList.remove("flying");
-  neeraFlyingOrb.style.opacity = "1";
-  neeraFlyingOrb.style.width = `${bigSize}px`;
-  neeraFlyingOrb.style.height = `${bigSize}px`;
-  neeraFlyingOrb.style.transform = `translate(${startX - bigSize / 2}px, ${startCenterY - bigSize / 2}px)`;
+  neeraModal.classList.remove("no-anim");
+  setNeeraModalRect(
+    { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight },
+    "0px"
+  );
 
-  // force a reflow so the start position is committed before we animate
-  void neeraFlyingOrb.offsetWidth;
+  const content = neeraModal.querySelector(".neera-modal-content");
+  if (content) content.scrollTop = 0;
 
-  const heroRect = neeraHeroOrb.getBoundingClientRect();
-  const endSize = heroRect.width || 220;
-  const endX = heroRect.left + heroRect.width / 2;
-  const endY = heroRect.top + heroRect.height / 2;
-
-  neeraFlyingOrb.classList.add("flying");
-  neeraFlyingOrb.style.width = `${endSize}px`;
-  neeraFlyingOrb.style.height = `${endSize}px`;
-  neeraFlyingOrb.style.transform = `translate(${endX - endSize / 2}px, ${endY - endSize / 2}px)`;
-
-  neeraFlightTimers.push(setTimeout(() => {
-    neeraFadeEls.forEach((el) => el.classList.add("visible"));
-  }, 1250));
-
-  neeraFlightTimers.push(setTimeout(() => {
-    neeraHeroOrb.classList.add("visible");
-    neeraFlyingOrb.style.opacity = "0";
-  }, 1650));
+  neeraTimers.push(setTimeout(() => {
+    neeraModal.classList.add("content-visible");
+  }, 450));
 }
 
 function closeNeeraModal() {
-  neeraModal.classList.remove("open");
+  const tileRect = neeraTile.getBoundingClientRect();
+  const tileRadius = getComputedStyle(neeraTile).borderRadius;
+
   document.body.classList.remove("neera-open");
+  neeraModal.classList.remove("content-visible");
   neeraModal.querySelectorAll("video").forEach((v) => v.pause());
-  neeraFlightTimers.forEach(clearTimeout);
-  neeraFlightTimers = [];
-  neeraFlyingOrb.classList.remove("flying");
-  neeraFlyingOrb.style.opacity = "0";
-  setTimeout(() => { neeraModal.hidden = true; }, 350);
+  neeraTimers.forEach(clearTimeout);
+  neeraTimers = [];
+
+  setNeeraModalRect(tileRect, tileRadius);
+
+  neeraTimers.push(setTimeout(() => {
+    neeraModal.hidden = true;
+    neeraModal.classList.add("no-anim");
+  }, 650));
 }
 
 neeraTile.addEventListener("click", openNeeraModal);

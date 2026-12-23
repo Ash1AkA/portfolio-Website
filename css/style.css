@@ -574,29 +574,6 @@ body.has-custom-cursor button {
   .neera-tile-overlay { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 }
 
-/* Flying orb — shared-element transition from tile to modal hero */
-.neera-flying-orb {
-  position: fixed;
-  top: 0; left: 0;
-  width: 220px; height: 220px;
-  max-width: none;
-  max-height: none;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 2100;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform;
-}
-.neera-flying-orb.flying {
-  transition:
-    transform 1.7s cubic-bezier(0.3, 0, 0.6, 1),
-    width 1.7s cubic-bezier(0.3, 0, 0.6, 1),
-    height 1.7s cubic-bezier(0.3, 0, 0.6, 1),
-    opacity 0.25s ease;
-}
-
 .featured-badge {
   display: inline-flex;
   width: fit-content;
@@ -633,18 +610,24 @@ body.has-custom-cursor button {
   box-shadow: 0 0 8px var(--neera-cyan);
 }
 
-/* Neera full-screen modal */
+/* Neera full-screen modal — the tile itself expands into this panel,
+   a simple, robust "card to fullscreen" morph rather than trying to
+   simulate the orb growing out of the curve. */
 .neera-modal {
   position: fixed;
-  inset: 0;
   z-index: 2000;
+  overflow: hidden;
+  background: var(--neera-bg);
   display: flex;
   justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition:
+    top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.neera-modal.open { opacity: 1; pointer-events: auto; }
+.neera-modal.no-anim { transition: none !important; }
 .neera-modal[hidden] { display: none; }
 .neera-modal-backdrop {
   position: absolute;
@@ -659,13 +642,14 @@ body.has-custom-cursor button {
   padding: 4rem 24px 5rem;
   overflow-y: auto;
   max-height: 100vh;
+  opacity: 0;
   transform: translateY(16px);
-  transition: transform 0.35s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 .neera-modal-content::-webkit-scrollbar { display: none; }
-.neera-modal.open .neera-modal-content { transform: translateY(0); }
+.neera-modal.content-visible .neera-modal-content { opacity: 1; transform: translateY(0); }
 .neera-close {
   position: fixed;
   top: 1.5rem; right: 1.5rem;
@@ -689,17 +673,7 @@ body.has-custom-cursor button {
   -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%);
   mask-image: radial-gradient(circle, #000 42%, transparent 70%);
   animation: float 6s ease-in-out infinite;
-  opacity: 0;
-  transition: opacity 0.4s ease;
 }
-.neera-hero-orb.visible { opacity: 1; }
-
-.neera-fade-in {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.neera-fade-in.visible { opacity: 1; transform: none; }
 .neera-hero-orb img, .neera-hero-orb video { width: 100%; height: 100%; object-fit: cover; }
 .neera-hero-orb video { pointer-events: none; }
 .neera-hero-orb video::-webkit-media-controls,
