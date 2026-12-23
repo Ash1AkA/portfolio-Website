@@ -162,13 +162,16 @@ const statObserver = new IntersectionObserver(
 statEls.forEach((el) => statObserver.observe(el));
 
 // ===== Neera full-screen showcase modal =====
-// The tile itself morphs into the full-screen panel: it expands from its
-// own position/size to fill the viewport, then the content fades in once
-// it has settled. Simple, robust "card to fullscreen" transition.
+// The tile expands into the full-screen panel, and — at the same time —
+// a clone of the tile's own curve image morphs (position, size, shape)
+// into the resting hero orb's exact slot, so the curve visibly becomes
+// the globe instead of the two looking like separate, disconnected things.
 const neeraTile = document.getElementById("neeraTile");
+const neeraTileClone = document.getElementById("neeraTileClone");
 const neeraModal = document.getElementById("neeraModal");
 const neeraClose = document.getElementById("neeraClose");
 const neeraBackdrop = document.getElementById("neeraBackdrop");
+const neeraHeroOrb = document.getElementById("neeraHeroOrb");
 let neeraTimers = [];
 
 function setNeeraModalRect(rect, radius) {
@@ -179,6 +182,14 @@ function setNeeraModalRect(rect, radius) {
   neeraModal.style.borderRadius = radius;
 }
 
+function setNeeraCloneRect(rect, radius) {
+  neeraTileClone.style.top = `${rect.top}px`;
+  neeraTileClone.style.left = `${rect.left}px`;
+  neeraTileClone.style.width = `${rect.width}px`;
+  neeraTileClone.style.height = `${rect.height}px`;
+  neeraTileClone.style.borderRadius = radius;
+}
+
 function openNeeraModal() {
   const tileRect = neeraTile.getBoundingClientRect();
   const tileRadius = getComputedStyle(neeraTile).borderRadius;
@@ -186,32 +197,54 @@ function openNeeraModal() {
   neeraTimers.forEach(clearTimeout);
   neeraTimers = [];
 
+  // Measure where the hero orb will actually sit once the modal is full
+  // size, by sizing it full-screen with no transition for one instant —
+  // this never paints, since nothing yields control in between.
   neeraModal.hidden = false;
-  neeraModal.classList.remove("content-visible");
   neeraModal.classList.add("no-anim");
-  setNeeraModalRect(tileRect, tileRadius);
-  document.body.classList.add("neera-open");
+  setNeeraModalRect({ top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }, "0px");
+  void neeraModal.offsetWidth;
+  const heroRect = neeraHeroOrb.getBoundingClientRect();
 
-  // commit the tile-sized start state before enabling the transition
+  // Snap back to the tile-sized start state, still with no transition.
+  neeraModal.classList.remove("content-visible");
+  setNeeraModalRect(tileRect, tileRadius);
   void neeraModal.offsetWidth;
 
-  neeraModal.classList.remove("no-anim");
-  setNeeraModalRect(
-    { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight },
-    "0px"
-  );
+  // Place the clone exactly over the tile's own curve image — identical,
+  // so there is no visible seam when it takes over.
+  neeraTileClone.classList.remove("morphing");
+  neeraTileClone.style.opacity = "1";
+  setNeeraCloneRect(tileRect, tileRadius);
+  void neeraTileClone.offsetWidth;
+
+  document.body.classList.add("neera-open");
 
   const content = neeraModal.querySelector(".neera-modal-content");
   if (content) content.scrollTop = 0;
 
+  // Now animate both: the modal expands to fullscreen, and the clone
+  // morphs from the tile's curve into the globe's circular slot.
+  neeraModal.classList.remove("no-anim");
+  setNeeraModalRect({ top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }, "0px");
+
+  neeraTileClone.classList.add("morphing");
+  setNeeraCloneRect(heroRect, "50%");
+
   neeraTimers.push(setTimeout(() => {
     neeraModal.classList.add("content-visible");
+    neeraTileClone.style.opacity = "0";
   }, 450));
+
+  neeraTimers.push(setTimeout(() => {
+    neeraTileClone.classList.remove("morphing");
+  }, 700));
 }
 
 function closeNeeraModal() {
   const tileRect = neeraTile.getBoundingClientRect();
   const tileRadius = getComputedStyle(neeraTile).borderRadius;
+  const heroRect = neeraHeroOrb.getBoundingClientRect();
 
   document.body.classList.remove("neera-open");
   neeraModal.classList.remove("content-visible");
@@ -219,11 +252,23 @@ function closeNeeraModal() {
   neeraTimers.forEach(clearTimeout);
   neeraTimers = [];
 
+  // Bring the clone back at the globe's current position, then morph it
+  // back into the tile's curve shape as the panel shrinks.
+  neeraTileClone.classList.remove("morphing");
+  neeraTileClone.style.opacity = "1";
+  setNeeraCloneRect(heroRect, "50%");
+  void neeraTileClone.offsetWidth;
+
+  neeraTileClone.classList.add("morphing");
+  setNeeraCloneRect(tileRect, tileRadius);
+
   setNeeraModalRect(tileRect, tileRadius);
 
   neeraTimers.push(setTimeout(() => {
     neeraModal.hidden = true;
     neeraModal.classList.add("no-anim");
+    neeraTileClone.style.opacity = "0";
+    neeraTileClone.classList.remove("morphing");
   }, 650));
 }
 
