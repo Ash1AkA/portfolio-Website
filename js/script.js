@@ -142,7 +142,9 @@ const statObserver = new IntersectionObserver(
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
+      const target = el.dataset.since
+        ? new Date().getFullYear() - parseInt(el.dataset.since, 10)
+        : parseInt(el.dataset.count, 10);
       const suffix = el.dataset.suffix || "";
       const duration = 1200;
       const start = performance.now();
